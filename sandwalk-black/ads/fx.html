@@ -16,7 +16,10 @@ W = 1080; H = 1080; ctx = document.getElementById('c').getContext('2d');
 // emerald one. Variant from the URL: ?v=a (amarelo esportivo / sol de verão), ?v=b (pôr do sol), ?v=c (preto e dourado).
 // frame = transparent PNG (product window cut out); bg = same with a white window; preview = bg + catalog photo + frame.
 const V = new URLSearchParams(location.search).get('v') || 'a';
-const WIN = [40, 150, 1000, 590], RAD = 22, OFF = 740;
+const LAYS = { 1080: { win: [40, 150, 1000, 590], off: 740, top: 0 },
+               1350: { win: [40, 150, 1000, 820], off: 970, top: 0 },
+               1920: { win: [40, 375, 1000, 610], off: 985, top: 262 } };   // 9:16: logo, product, offer in y 270–1250
+const LY = LAYS[H], WIN = LY.win, RAD = 22, OFF = LY.off, TOP = LY.top;
 const NAVY = '#0D1630', DARK = '#0A0A0A';
 
 function sunRays(cx, cy, n, a, col) {   // soft radiating wedges (summer sun)
@@ -74,16 +77,16 @@ function frameB() {
   const g = ctx.createLinearGradient(0, 0, 0, OFF); g.addColorStop(0, '#141B3C'); g.addColorStop(0.35, '#5A2A5E'); g.addColorStop(0.7, '#E2563A'); g.addColorStop(1, '#FF9B3D');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, OFF);
   // sun setting behind the window
-  const sg = ctx.createRadialGradient(540, 175, 10, 540, 175, 330); sg.addColorStop(0, 'rgba(255,226,120,0.95)'); sg.addColorStop(0.32, 'rgba(255,190,70,0.85)'); sg.addColorStop(0.36, 'rgba(255,170,60,0.35)'); sg.addColorStop(1, 'rgba(255,140,60,0)');
-  ctx.fillStyle = sg; ctx.fillRect(0, 0, W, 400);
+  const sy = WIN[1] + 25, sg = ctx.createRadialGradient(540, sy, 10, 540, sy, 330); sg.addColorStop(0, 'rgba(255,226,120,0.95)'); sg.addColorStop(0.32, 'rgba(255,190,70,0.85)'); sg.addColorStop(0.36, 'rgba(255,170,60,0.35)'); sg.addColorStop(1, 'rgba(255,140,60,0)');
+  ctx.fillStyle = sg; ctx.fillRect(0, sy - 340, W, 680);
   const nb = ctx.createLinearGradient(0, OFF - 40, 0, H); nb.addColorStop(0, '#0D1630'); nb.addColorStop(1, '#070C1C');
   ctx.fillStyle = nb; ctx.fillRect(0, OFF - 40, W, H - OFF + 40);
   for (let i = 0; i < 3; i++) {   // thin wave lines (sea) on the dark band
     ctx.strokeStyle = `rgba(255,155,61,${0.20 - i * 0.05})`; ctx.lineWidth = 2; ctx.beginPath();
     for (let x = 0; x <= W; x += 8) { const y = H - 34 - i * 16 + Math.sin(x / 55 + i) * 4; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
   }
-  logo(48, 52, 300);
-  txt('FIM DE ANO', W - 48, 86, '800 34px Syne', WHITE, 'right');
+  logo(48, TOP + 52, 300);
+  txt('FIM DE ANO', W - 48, TOP + 86, '800 34px Syne', WHITE, 'right');
   headline(OFF + 112, WHITE, YEL, null);
   anchorRow(OFF + 200, '#9AA3BF', '#C9CFE0', YEL, DARK);
   txt('Válido até 31/12 ou enquanto durar o estoque', 540, OFF + 282, '500 22px Inter', '#8E97B3', 'center');

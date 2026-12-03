@@ -4,7 +4,7 @@ import sys
 n = sys.argv[1]; w, h = (sys.argv[2], sys.argv[3]) if len(sys.argv) > 3 else (('1080', '1920') if n.startswith('v') else ('1080', '1350'))
 body = open(f'src/{n}.js').read()
 import os
-season = '<script src="season.js"></script>\n' if 'uses season.js' in body else ''
+season = ('<script src="season.js"></script>\n' if 'season.js' in body.split('\n')[0] else '') + ('<script src="sun.js"></script>\n' if 'sun.js' in body.split('\n')[0] else '')
 pre = f'<script src="src/{n}_vo.js"></script>\n' if os.path.exists(f'src/{n}_vo.js') else ''
 open(f'{n}.html', 'w').write(f'''<!doctype html>
 <html lang="pt-br">

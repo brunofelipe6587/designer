@@ -7,7 +7,7 @@ const path = require('path'), fs = require('fs');
   const b = await chromium.launch({ args: ['--allow-file-access-from-files'] });
   const p = await b.newPage({ viewport: { width: 1200, height: 2000 } });
   p.on('pageerror', e => console.log('pageerror:', e.message));
-  await p.goto('file://' + path.join(__dirname, page)); await p.evaluate(() => window.ready);
+  await p.goto('file://' + path.join(__dirname, page.split('?')[0]) + (page.includes('?') ? '?' + page.split('?')[1] : '')); await p.evaluate(() => window.ready);
   for (const m of (process.argv[4] || 'frame,bg,preview').split(',')) {
     const url = await p.evaluate(m => window.renderMode(m), m);
     fs.writeFileSync(path.join(__dirname, 'build', `frame_${tag}_${m}.png`), Buffer.from(url.split(',')[1], 'base64'));

@@ -10,3 +10,9 @@
 
 - Artes: `desktop.html` (1920×960) → `node shot.js desktop.html out/<nome>.jpg`.
 - Amarelo: #FFCC29 (o destaque usado no site: etiquetas, tamanho selecionado). Syne bold nos títulos, Inter no apoio.
+
+## Fim de ano (dezembro) — banners home 3 sungas
+- `ads/src/fad.js` (desktop 1920×960) e `ads/src/fam.js` (mobile 1920×3948): mesmo layout dos banners limpos da Black,
+  sem selo/data da Black. Visual em `ads/season.js`: verde-esmeralda noturno, dourado champanhe (bokeh de luzes,
+  fogos de réveillon, brilhos), linha em Instrument Serif itálico (`fonts/InstrumentSerif-*`, OFL). Preço e CTA no amarelo da marca.
+- `cd ads && python3 mk.py fad 1920 960 && node shot.js fad.html ../out/sandwalk-fimdeano-3sungas-home-desktop-1920x960.jpg`

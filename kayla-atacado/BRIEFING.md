@@ -209,3 +209,16 @@ Preços do site logado em 05/12/2026: Cindy R$ 45,00 (de 69,00), Luna R$ 45,00 (
 Diana R$ 59,90, Clara R$ 69,00, Shorts Clarice R$ 69,90, Julia R$ 79,90, Ellen R$ 79,90 (PIX = 5% a menos).
 Da lista de foco do cliente, ficaram de fora: Blusa Eve (site mostra "produto indisponível") e Blusa Camila (não está no site atacado).
 O FAQ ainda diz mínimo de 12 peças e "aguarde a liberação do cadastro"; os GIFs seguem o banner e o carrinho (6 peças).
+
+### Segunda leva (GIFs 6 a 10): mensagem direta e fixa desde o 1º quadro, só as peças mudam
+
+| GIF | Mensagem fixa | Botão |
+|---|---|---|
+| 6 | LOJISTA, SEU CADASTRO ESTÁ APROVADO · os preços de atacado já estão liberados | Finalizar meu pedido |
+| 7 | LOJISTA, PEDIDO MÍNIMO: SÓ 6 PEÇAS · sem valor mínimo (6 bolinhas enchem a cada peça) | Montar meu pedido |
+| 8 | LOJISTA, 5% OFF NA SUA 1ª COMPRA · cupom BEMVINDAKAYLA | Usar meu cupom |
+| 9 | LOJISTA, BLUSAS A PARTIR DE R$ 45 · preço de atacado, grade do 42 ao 54 | Ver todas as peças |
+| 10 | LOJISTA, DESPACHO EM ATÉ 2 DIAS ÚTEIS · todo o Brasil, 3x sem juros ou 5% no PIX, grade 42 ao 54 | Finalizar meu pedido |
+
+Cada peça fica 1,2 s com uma dissolvência curta na foto; a etiqueta de preço troca seca. O GIF 9 depende da Cindy e da Luna
+continuarem a R$ 45,00.

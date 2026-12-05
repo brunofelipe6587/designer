@@ -1,5 +1,6 @@
 // Remarketing GIFs for shop owners who signed up on kaylaatacado.com.br but have not ordered yet (4:5, 1080×1350).
-// Each GIF opens on "LOJISTA," and pushes one advantage toward the first order. Products come from the client's
+// Each GIF opens on "LOJISTA," and pushes one advantage toward the first order (1–5 animate the message; 6–10 keep
+// one direct message on screen from frame 0 and rotate the pieces). Products come from the client's
 // focus list (full size runs, stock); prices are the logged-in site's on 05/12/2026. Text kept 60 px from the edges.
 // gif.html?n=1..5 picks the creative; render_gif.mjs renders it and builds the GIF.
 // Photos hold still (no push-in): only type and graphics move, which keeps each GIF small.
@@ -28,7 +29,9 @@ const P = {
 };
 
 const IMG = {};
-const load = (n, s) => new Promise((ok, er) => { const i = new Image(); i.onload = () => { IMG[n] = i; ok(); }; i.onerror = er; i.src = s; });
+// images are decoded and drawn once up front: a large photo first drawn mid-render could otherwise come out blank
+const load = (n, s) => new Promise((ok, er) => { const i = new Image(); i.onload = async () => { await i.decode(); IMG[n] = i; ok(); }; i.onerror = er; i.src = s; });
+function warm() { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); for (const im of Object.values(IMG)) x.drawImage(im, 0, 0, 64, 64); }
 
 // ---------- drawing helpers ----------
 function cover(img, x, y, w, h, fx = 0.5, fy = 0.5, zoom = 1) {
@@ -53,7 +56,8 @@ function text(str, x, y, font, color, align = 'center', spacing = 0) {
 function label(str, x, y, color = C.mute, size = 26, align = 'center') { text(str, x, y, `600 ${size}px ${SANS}`, color, align, 6); }
 function typed(str, t, at, dur) { return str.slice(0, Math.floor(clamp((t - at) / dur) * str.length + 0.0001)); }
 function shadow(fn, blur = 18, a = 0.3) { ctx.save(); ctx.shadowColor = `rgba(0,0,0,${a})`; ctx.shadowBlur = blur; ctx.shadowOffsetY = 3; fn(); ctx.restore(); }
-function fade(a, fn) { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; fn(); ctx.restore(); }
+// near-zero alphas are skipped: Chrome can drop a tiny globalAlpha and draw the layer fully opaque
+function fade(a, fn) { if (a < 0.004) return; ctx.save(); ctx.globalAlpha *= a; fn(); ctx.restore(); }
 function card(img, x, y, w, h, fx = 0.5, fy = 0.15, s = 1, r = 18) { // photo card with white mat and soft shadow
   ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s);
   ctx.shadowColor = 'rgba(40,25,15,0.25)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
@@ -274,14 +278,127 @@ const GIFS = {
   } },
 };
 
+// ---------- second batch (6–10): one direct message, static from frame 0; only the pieces change ----------
+// [product, photo] in rotation order; each piece holds PER seconds and cross-fades into the next.
+const PER = 1.2, XF = 0.2;
+const ROT = {
+  all:  [['diana', 'diana-0'], ['cindy', 'cindy-0'], ['julia', 'julia-0'], ['olivia', 'olivia-0'], ['ellen', 'ellen-0'], ['clarice', 'clarice-0']],
+  six:  [['cindy', 'cindy-0'], ['luna', 'luna-0'], ['olivia', 'olivia-0'], ['diana', 'diana-0'], ['clara', 'clara-0'], ['clarice', 'clarice-0']],
+  sale: [['cindy', 'cindy-0'], ['luna', 'luna-0'], ['olivia', 'olivia-0'], ['diana', 'diana-0'], ['clara', 'clara-0'], ['julia', 'julia-0']],
+  ship: [['julia', 'julia-0'], ['diana', 'diana-0'], ['ellen', 'ellen-0'], ['clarice', 'clarice-0'], ['olivia', 'olivia-0'], ['cindy', 'cindy-0']],
+};
+// draws the rotating piece with `draw(item, alpha)`; frame 0 shows the first piece clean
+function rotate(t, list, draw) {
+  const i = Math.min(list.length - 1, Math.floor(t / PER)), l = t - i * PER;
+  if (i > 0 && l < XF) { draw(list[i - 1], 1); draw(list[i], eio(l / XF)); } else draw(list[i], 1);
+  return i;
+}
+// the piece on screen right now (price tags and labels switch cleanly at the middle of the photo fade)
+function current(t, list) { return list[Math.min(list.length - 1, Math.floor((t + XF / 2) / PER))]; }
+function priceTag(key, x, y, a = 1, align = 'left') { // cream tag: garment · size run, then the wholesale price
+  const p = P[key];
+  fade(a, () => {
+    ctx.save(); ctx.font = `700 76px ${COND}`; const pw = ctx.measureText(brl(p.w)).width;
+    const w = Math.max(pw + 80, 330), h = p.de ? 196 : 160, x0 = align === 'left' ? x : x - w;
+    ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
+    ctx.fillStyle = C.cream; ctx.beginPath(); ctx.roundRect(x0, y, w, h, 18); ctx.fill(); ctx.restore();
+    const cx = x0 + 40;
+    label(`${p.type} · ${p.grade}`, cx, y + 46, C.mute, 20, 'left');
+    if (p.de) { text(`de ${brl(p.de)}`, cx, y + 88, `500 28px ${SANS}`, C.mute, 'left');
+      ctx.save(); ctx.font = `500 28px ${SANS}`; const dw = ctx.measureText('de ').width, tw = ctx.measureText(`de ${brl(p.de)}`).width;
+      ctx.strokeStyle = C.mute; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(cx + dw, y + 79); ctx.lineTo(cx + tw, y + 79); ctx.stroke(); ctx.restore(); }
+    text(brl(p.w), cx, y + (p.de ? 166 : 130), `700 76px ${COND}`, C.ink, 'left', 1);
+  });
+}
+// layout A: solid message panel on top (static), the piece fills the rest, light button over the photo
+function panelTop(lines, sub, extra) {
+  ctx.fillStyle = C.bg1; ctx.fillRect(0, 0, W, 450);
+  text('LOJISTA,', 540, 84, `700 50px ${COND}`, C.red, 'center', 8);
+  lines.forEach((l, i) => text(l, 540, 212 + i * 104, `700 108px ${COND}`, C.ink, 'center', 2));
+  text(sub, 540, 414, `italic 400 40px ${SERIF}`, C.ink);
+  if (extra) extra();
+}
+function photoBelow(t, list) {
+  return rotate(t, list, ([k, img], a) => fade(a, () => { cover(IMG[img], 0, 450, W, 900, 0.5, P[k].fy + 0.05); }));
+}
+function lightCta(btn, sub) {
+  botGrad(980, 0.65);
+  ctx.save(); ctx.translate(540, 1222); ctx.fillStyle = C.cream; ctx.beginPath(); ctx.roundRect(-380, -48, 760, 96, 48); ctx.fill();
+  text(btn, 0, 12, `700 32px ${SANS}`, C.ink, 'center', 3); ctx.restore();
+  shadow(() => label(sub, 540, 1310, '#fff', 20));
+}
+function layoutA(t, list, lines, sub, btn, ctaSub, extra) {
+  bg();
+  const i = photoBelow(t, list);
+  lightCta(btn, ctaSub);
+  priceTag(current(t, list)[0], 60, 900);
+  panelTop(lines, sub, extra);
+  ctx.fillStyle = C.ink; ctx.fillRect(0, 448, W, 4); // hairline under the panel
+  return i;
+}
+
+Object.assign(GIFS, {
+  // 6 — the account is approved, prices are unlocked
+  6: { dur: 7.2, draw(t) { layoutA(t, ROT.all, ['SEU CADASTRO', 'ESTÁ APROVADO'], 'Os preços de atacado já estão liberados pra você', 'FINALIZAR MEU PEDIDO', 'PEDIDO MÍNIMO 6 PEÇAS · 3X SEM JUROS'); } },
+
+  // 7 — only 6 pieces: each piece fills one of six slots under the headline
+  7: { dur: 7.2, draw(t) {
+    bg();
+    text('LOJISTA,', 540, 84, `700 50px ${COND}`, C.red, 'center', 8);
+    text('PEDIDO MÍNIMO:', 540, 212, `700 108px ${COND}`, C.ink, 'center', 2);
+    text('SÓ 6 PEÇAS', 540, 316, `700 108px ${COND}`, C.ink, 'center', 2);
+    text('Sem valor mínimo de compra · cores e tamanhos variados', 540, 384, `italic 400 36px ${SERIF}`, C.ink);
+    const i = rotate(t, ROT.six, ([k, img], a) => fade(a, () => { card(IMG[img], 250, 420, 580, 600, 0.5, P[k].fy); }));
+    priceTag(current(t, ROT.six)[0], 870, 830, 1, 'right');
+    // six slots: one fills per piece shown
+    for (let s = 0; s < 6; s++) {
+      const x = 540 + (s - 2.5) * 110, y = 1090, on = s <= i;
+      ctx.fillStyle = on ? C.ink : 'rgba(33,28,25,0.12)'; ctx.beginPath(); ctx.arc(x, y, 36, 0, Math.PI * 2); ctx.fill();
+      text(String(s + 1), x, y + 12, `700 34px ${COND}`, on ? '#fff' : C.mute);
+    }
+    cta(t, -1, 'MONTAR MEU PEDIDO', 'SEU CADASTRO JÁ ESTÁ APROVADO');
+  } },
+
+  // 8 — 5% off the first order with the welcome coupon
+  8: { dur: 7.2, draw(t) {
+    layoutA(t, ROT.all, ['5% OFF NA SUA', '1ª COMPRA'], '', 'USAR MEU CUPOM', 'VÁLIDO NA 1ª COMPRA · PEDIDO MÍNIMO 6 PEÇAS', () => {
+      ctx.fillStyle = C.bg1; ctx.fillRect(0, 352, W, 98);
+      ctx.save(); ctx.setLineDash([12, 9]); ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(230, 360, 620, 72, 14); ctx.stroke(); ctx.restore();
+      text('CUPOM: BEMVINDAKAYLA', 540, 409, `700 34px ${SANS}`, C.red, 'center', 5);
+    });
+  } },
+
+  // 9 — blouses from R$ 45 at wholesale
+  9: { dur: 7.2, draw(t) { layoutA(t, ROT.sale, ['BLUSAS A PARTIR', 'DE R$ 45'], 'Preço de atacado, grade do 42 ao 54', 'VER TODAS AS PEÇAS', '5% OFF NO PIX · 3X SEM JUROS'); } },
+
+  // 10 — ships fast: three fixed benefits beside the rotating piece
+  10: { dur: 7.2, draw(t) {
+    bg();
+    text('LOJISTA,', 540, 84, `700 50px ${COND}`, C.red, 'center', 8);
+    text('DESPACHO EM ATÉ', 540, 212, `700 104px ${COND}`, C.ink, 'center', 2);
+    text('2 DIAS ÚTEIS', 540, 314, `700 104px ${COND}`, C.ink, 'center', 2);
+    text('Pediu hoje, sai da fábrica no Brás (SP)', 540, 386, `italic 400 38px ${SERIF}`, C.ink);
+    rotate(t, ROT.ship, ([k, img], a) => fade(a, () => card(IMG[img], 80, 440, 450, 620, 0.5, P[k].fy)));
+    { const k = current(t, ROT.ship)[0]; ctx.save(); ctx.translate(305, 1060); badge(`${P[k].type} · ${brl(P[k].w)}`, 0, 0, C.ink, '#fff', 0.85); ctx.restore(); }
+    [['Enviamos para', 'todo o Brasil'], ['3x sem juros', 'ou 5% no PIX'], ['Grade', 'do 42 ao 54']].forEach(([a, b], i) => {
+      const y = 540 + i * 190;
+      checkIcon(620, y, 34, C.green, 1);
+      text(a, 672, y - 6, `600 36px ${SANS}`, C.ink, 'left');
+      text(b, 672, y + 40, `italic 400 34px ${SERIF}`, C.mute, 'left');
+    });
+    cta(t, -1, 'FINALIZAR MEU PEDIDO', 'SEU CADASTRO JÁ ESTÁ APROVADO');
+  } },
+});
+
 const N = +(new URLSearchParams(location.search).get('n') || 1);
 const G = GIFS[N];
 window.DUR = G.dur; window.FPS = FPS;
 window.renderAt = t => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; G.draw(t); };
 window.ready = (async () => {
-  const imgs = ['julia-2', 'ellen-1', 'diana-2', ...Object.values(P).map(p => p.img)];
+  const imgs = ['julia-2', 'ellen-1', 'diana-2', ...Object.values(P).map(p => p.img), ...Object.values(ROT).flat().map(r => r[1])];
   await Promise.all([load('logo', 'src/logo-kayla.svg'), ...[...new Set(imgs)].map(n => load(n, `src/rmk/${n}.${/clarice|diana/.test(n) ? 'jpg' : 'jpeg'}`))]);
   for (const f of ['700 40px Oswald', '400 40px "Playfair Display"', 'italic 400 40px "Playfair Display"', '500 40px Montserrat', '600 40px Montserrat', '700 40px Montserrat']) await document.fonts.load(f);
   await document.fonts.ready;
+  warm();
   window.renderAt(0); return true;
 })();

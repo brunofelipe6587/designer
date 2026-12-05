@@ -222,3 +222,10 @@ O FAQ ainda diz mínimo de 12 peças e "aguarde a liberação do cadastro"; os G
 
 Cada peça fica 1,2 s com uma dissolvência curta na foto; a etiqueta de preço troca seca. O GIF 9 depende da Cindy e da Luna
 continuarem a R$ 45,00.
+
+### Versões Stories dos GIFs 6 a 10 (9:16, 1080×1920)
+
+`out/Kayla_Remarketing_GIF{6..10}_Stories.gif` (`STORY=1 node render_gif.mjs gif 6 7 8 9 10`). Mesma mensagem, peças, ordem e
+tempo da versão 4:5. Tudo o que se lê (LOJISTA, título, preço, botão e a linha embaixo dele) fica entre y 289 e 1240,
+dentro da área segura da Meta (270 px em cima, 670 px embaixo, 65 px nas laterais). Nas margens só há foto (6, 8, 9) ou o
+letreiro KAYLA bem claro dos vídeos (7, 10). Botão em y 1162.

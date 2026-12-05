@@ -1,11 +1,15 @@
-// Remarketing GIFs for shop owners who signed up on kaylaatacado.com.br but have not ordered yet (4:5, 1080×1350).
+// Remarketing GIFs for shop owners who signed up on kaylaatacado.com.br but have not ordered yet (4:5, 1080×1350;
+// 6–10 also in 9:16 for Stories, see STORY_GIFS).
 // Each GIF opens on "LOJISTA," and pushes one advantage toward the first order (1–5 animate the message; 6–10 keep
 // one direct message on screen from frame 0 and rotate the pieces). Products come from the client's
 // focus list (full size runs, stock); prices are the logged-in site's on 05/12/2026. Text kept 60 px from the edges.
 // gif.html?n=1..5 picks the creative; render_gif.mjs renders it and builds the GIF.
 // Photos hold still (no push-in): only type and graphics move, which keeps each GIF small.
-const W = 1080, H = 1350, FPS = 15;
-const ctx = document.getElementById('c').getContext('2d');
+// ?story renders the 9:16 Stories version (6–10 only): 1080×1920, everything to read inside Meta's safe zone
+const STORY = new URLSearchParams(location.search).has('story');
+const W = 1080, H = STORY ? 1920 : 1350, FPS = 15;
+const cv = document.getElementById('c'); cv.height = H;
+const ctx = cv.getContext('2d');
 const C = { bg1: '#EEE5DC', bg2: '#D8CABD', ink: '#211C19', cream: '#F7E8DA', mute: '#6E625A', line: 'rgba(33,28,25,0.22)', green: '#3E6B4A', red: '#9E3B32' };
 const SERIF = '"Playfair Display", serif', COND = 'Oswald, sans-serif', SANS = 'Montserrat, sans-serif';
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -327,6 +331,11 @@ function lightCta(btn, sub) {
   text(btn, 0, 12, `700 32px ${SANS}`, C.ink, 'center', 3); ctx.restore();
   shadow(() => label(sub, 540, 1310, '#fff', 20));
 }
+function couponBox(o = 0) { // dashed coupon box in place of the sub line (GIF 8)
+  ctx.fillStyle = C.bg1; ctx.fillRect(0, 352 + o, W, 98);
+  ctx.save(); ctx.setLineDash([12, 9]); ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(230, 360 + o, 620, 72, 14); ctx.stroke(); ctx.restore();
+  text('CUPOM: BEMVINDAKAYLA', 540, 409 + o, `700 34px ${SANS}`, C.red, 'center', 5);
+}
 function layoutA(t, list, lines, sub, btn, ctaSub, extra) {
   bg();
   const i = photoBelow(t, list);
@@ -361,11 +370,7 @@ Object.assign(GIFS, {
 
   // 8 — 5% off the first order with the welcome coupon
   8: { dur: 7.2, draw(t) {
-    layoutA(t, ROT.all, ['5% OFF NA SUA', '1ª COMPRA'], '', 'USAR MEU CUPOM', 'VÁLIDO NA 1ª COMPRA · PEDIDO MÍNIMO 6 PEÇAS', () => {
-      ctx.fillStyle = C.bg1; ctx.fillRect(0, 352, W, 98);
-      ctx.save(); ctx.setLineDash([12, 9]); ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(230, 360, 620, 72, 14); ctx.stroke(); ctx.restore();
-      text('CUPOM: BEMVINDAKAYLA', 540, 409, `700 34px ${SANS}`, C.red, 'center', 5);
-    });
+    layoutA(t, ROT.all, ['5% OFF NA SUA', '1ª COMPRA'], '', 'USAR MEU CUPOM', 'VÁLIDO NA 1ª COMPRA · PEDIDO MÍNIMO 6 PEÇAS', couponBox);
   } },
 
   // 9 — blouses from R$ 45 at wholesale
@@ -390,10 +395,87 @@ Object.assign(GIFS, {
   } },
 });
 
+// ---------- Stories versions of 6–10 (9:16, 1080×1920) ----------
+// Meta's Stories/Reels safe zone: nothing to read in the top 270 px, the bottom 670 px (y > 1250) or 65 px at the sides.
+// The same message, pieces, rotation and timing as the 4:5 versions; photos and background run on into the margins.
+const SAFE = { top: 270, bottom: 1250, side: 65 };
+const SO = 246; // the 4:5 message panel moved down by this much, so "LOJISTA," starts just under the top margin
+const S_BTN = 1162, S_SUB = 1240; // button centre and the small line under it, both above y 1250
+function storyLettering() { // faint repeated KAYLA in the bottom margin, as in the 9:16 videos; nothing to read there
+  ctx.save(); ctx.fillStyle = 'rgba(33,28,25,0.04)'; ctx.font = `700 132px ${COND}`; ctx.letterSpacing = '18px'; ctx.textAlign = 'left';
+  for (let r = 0; r < 5; r++) { const y = 1395 + r * 150, x0 = r % 2 ? -260 : -40; for (let x = x0; x < W; x += 560) ctx.fillText('KAYLA', x, y); }
+  ctx.restore();
+}
+function storyCta(btn, sub) { // dark button on the beige layouts
+  ctx.save(); ctx.translate(540, S_BTN); ctx.fillStyle = C.ink; ctx.beginPath(); ctx.roundRect(-400, -50, 800, 100, 50); ctx.fill();
+  text(btn, 0, 13, `600 34px ${SANS}`, '#fff', 'center', 3); ctx.restore();
+  label(sub, 540, S_SUB, C.mute, 22);
+}
+function storyHead(l1, l2, sub, size = 100) { // "LOJISTA," + two-line headline + italic line, from y 289
+  text('LOJISTA,', 540, 330, `700 50px ${COND}`, C.red, 'center', 8);
+  text(l1, 540, 446, `700 ${size}px ${COND}`, C.ink, 'center', 2);
+  text(l2, 540, 543, `700 ${size}px ${COND}`, C.ink, 'center', 2);
+  if (sub) text(sub, 540, 602, `italic 400 34px ${SERIF}`, C.ink);
+}
+// layout A in 9:16: message panel down to y 696, the piece fills the rest of the screen (into the bottom margin)
+function storyA(t, list, lines, sub, btn, ctaSub, extra) {
+  bg();
+  rotate(t, list, ([k, img], a) => fade(a, () => cover(IMG[img], 0, 450 + SO, W, H - 450 - SO, 0.5, P[k].fy + 0.05)));
+  const g = ctx.createLinearGradient(0, 960, 0, H); g.addColorStop(0, 'rgba(25,17,12,0)'); g.addColorStop(0.3, 'rgba(25,17,12,0.6)'); g.addColorStop(1, 'rgba(25,17,12,0.8)');
+  ctx.fillStyle = g; ctx.fillRect(0, 960, W, H - 960);
+  ctx.save(); ctx.translate(540, S_BTN); ctx.fillStyle = C.cream; ctx.beginPath(); ctx.roundRect(-380, -48, 760, 96, 48); ctx.fill();
+  text(btn, 0, 12, `700 32px ${SANS}`, C.ink, 'center', 3); ctx.restore();
+  shadow(() => label(ctaSub, 540, S_SUB, '#fff', 20));
+  priceTag(current(t, list)[0], 80, 880);
+  ctx.fillStyle = C.bg1; ctx.fillRect(0, 0, W, 450 + SO);
+  text('LOJISTA,', 540, 84 + SO, `700 50px ${COND}`, C.red, 'center', 8);
+  lines.forEach((l, i) => text(l, 540, 212 + SO + i * 104, `700 108px ${COND}`, C.ink, 'center', 2));
+  if (sub) text(sub, 540, 414 + SO, `italic 400 40px ${SERIF}`, C.ink);
+  if (extra) extra(SO);
+  ctx.fillStyle = C.ink; ctx.fillRect(0, 448 + SO, W, 4);
+}
+const STORY_GIFS = {
+  6: { dur: 7.2, draw(t) { storyA(t, ROT.all, ['SEU CADASTRO', 'ESTÁ APROVADO'], 'Os preços de atacado já estão liberados pra você', 'FINALIZAR MEU PEDIDO', 'PEDIDO MÍNIMO 6 PEÇAS · 3X SEM JUROS'); } },
+  7: { dur: 7.2, draw(t) {
+    bg(); storyLettering();
+    storyHead('PEDIDO MÍNIMO:', 'SÓ 6 PEÇAS', 'Sem valor mínimo de compra · cores e tamanhos variados');
+    const i = rotate(t, ROT.six, ([k, img], a) => fade(a, () => card(IMG[img], 90, 640, 450, 450, 0.5, P[k].fy)));
+    priceTag(current(t, ROT.six)[0], 1005, 648, 1, 'right');
+    // six slots in two rows beside the piece: one fills per piece shown
+    label('PEÇAS NO PEDIDO', 790, 900, C.mute, 20);
+    for (let s = 0; s < 6; s++) {
+      const x = 695 + (s % 3) * 95, y = 966 + Math.floor(s / 3) * 92, on = s <= i;
+      ctx.fillStyle = on ? C.ink : 'rgba(33,28,25,0.12)'; ctx.beginPath(); ctx.arc(x, y, 38, 0, Math.PI * 2); ctx.fill();
+      text(String(s + 1), x, y + 12, `700 34px ${COND}`, on ? '#fff' : C.mute);
+    }
+    storyCta('MONTAR MEU PEDIDO', 'SEU CADASTRO JÁ ESTÁ APROVADO');
+  } },
+  8: { dur: 7.2, draw(t) { storyA(t, ROT.all, ['5% OFF NA SUA', '1ª COMPRA'], '', 'USAR MEU CUPOM', 'VÁLIDO NA 1ª COMPRA · PEDIDO MÍNIMO 6 PEÇAS', couponBox); } },
+  9: { dur: 7.2, draw(t) { storyA(t, ROT.sale, ['BLUSAS A PARTIR', 'DE R$ 45'], 'Preço de atacado, grade do 42 ao 54', 'VER TODAS AS PEÇAS', '5% OFF NO PIX · 3X SEM JUROS'); } },
+  10: { dur: 7.2, draw(t) {
+    bg(); storyLettering();
+    storyHead('DESPACHO EM ATÉ', '2 DIAS ÚTEIS', 'Pediu hoje, sai da fábrica no Brás (SP)');
+    rotate(t, ROT.ship, ([k, img], a) => fade(a, () => card(IMG[img], 90, 640, 420, 440, 0.5, P[k].fy)));
+    { const k = current(t, ROT.ship)[0]; ctx.save(); ctx.translate(300, 1080); badge(`${P[k].type} · ${brl(P[k].w)}`, 0, 0, C.ink, '#fff', 0.85); ctx.restore(); }
+    [['Enviamos para', 'todo o Brasil'], ['3x sem juros', 'ou 5% no PIX'], ['Grade', 'do 42 ao 54']].forEach(([a, b], i) => {
+      const y = 712 + i * 150;
+      checkIcon(600, y, 32, C.green, 1);
+      text(a, 650, y - 6, `600 34px ${SANS}`, C.ink, 'left');
+      text(b, 650, y + 38, `italic 400 32px ${SERIF}`, C.mute, 'left');
+    });
+    storyCta('FINALIZAR MEU PEDIDO', 'SEU CADASTRO JÁ ESTÁ APROVADO');
+  } },
+};
+function guides() { // ?safe draws the safe zone, for checking stills
+  if (!location.search.includes('safe')) return;
+  ctx.save(); ctx.strokeStyle = 'rgba(255,0,0,0.85)'; ctx.lineWidth = 3; ctx.setLineDash([16, 10]);
+  ctx.strokeRect(SAFE.side, SAFE.top, W - 2 * SAFE.side, SAFE.bottom - SAFE.top); ctx.restore();
+}
+
 const N = +(new URLSearchParams(location.search).get('n') || 1);
-const G = GIFS[N];
+const G = (STORY ? STORY_GIFS : GIFS)[N];
 window.DUR = G.dur; window.FPS = FPS;
-window.renderAt = t => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; G.draw(t); };
+window.renderAt = t => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; G.draw(t); guides(); };
 window.ready = (async () => {
   const imgs = ['julia-2', 'ellen-1', 'diana-2', ...Object.values(P).map(p => p.img), ...Object.values(ROT).flat().map(r => r[1])];
   await Promise.all([load('logo', 'src/logo-kayla.svg'), ...[...new Set(imgs)].map(n => load(n, `src/rmk/${n}.${/clarice|diana/.test(n) ? 'jpg' : 'jpeg'}`))]);

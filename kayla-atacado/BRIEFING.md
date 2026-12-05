@@ -191,3 +191,21 @@ Antes de usar em anúncio, é preciso borrar o campo de login.
 - Nada sazonal e nenhum nome de coleção. Peças bonitas podem aparecer, identificadas só pelo tipo (blusa, regata…).
 - Vídeos que explicam (passo a passo, conta) têm ritmo de leitura: cerca de 3 segundos por informação.
 - Nos cortes de fala da Fran, nada de transição em cima do rosto dela: o corte fica escondido por uma foto de peça ou do site.
+
+## Remarketing: cadastrados que ainda não compraram (GIFs 4:5, 05/12/2026)
+
+Público: lojistas com cadastro aprovado e nenhum pedido. Cinco GIFs 1080×1350 em `out/Kayla_Remarketing_GIF1..5.gif`
+(fonte `gif.js` + `gif.html`, render com `node render_gif.mjs gif 1 2 3 4 5`). Todos abrem com "LOJISTA," e fecham num botão.
+
+| GIF | Ângulo | Produtos |
+|---|---|---|
+| 1 | Cadastro aprovado, preços liberados (preço sai do desfoque) | Diana, Cindy, Luna |
+| 2 | 1º pedido de só 6 peças, barra de pedido mínimo enchendo, sem valor mínimo | Cindy, Luna, Olivia, Diana, Clara, Shorts Clarice |
+| 3 | Cupom BEMVINDAKAYLA 5% na 1ª compra + 3x sem juros / 5% no PIX | Ellen (foto) |
+| 4 | As queridinhas das lojistas (mais colocadas no carrinho) | Clara, Cindy, Olivia |
+| 5 | Grade 42 ao 54, produção própria no Brás, despacho em até 2 dias úteis | Diana, Julia, Ellen, Shorts Clarice |
+
+Preços do site logado em 05/12/2026: Cindy R$ 45,00 (de 69,00), Luna R$ 45,00 (de 69,00), Olivia R$ 55,00 (de 79,00),
+Diana R$ 59,90, Clara R$ 69,00, Shorts Clarice R$ 69,90, Julia R$ 79,90, Ellen R$ 79,90 (PIX = 5% a menos).
+Da lista de foco do cliente, ficaram de fora: Blusa Eve (site mostra "produto indisponível") e Blusa Camila (não está no site atacado).
+O FAQ ainda diz mínimo de 12 peças e "aguarde a liberação do cadastro"; os GIFs seguem o banner e o carrinho (6 peças).

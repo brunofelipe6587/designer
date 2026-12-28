@@ -9,7 +9,7 @@ const fs = require('fs');
 
 const spec = path.resolve(process.argv[2]);
 const d = JSON.parse(fs.readFileSync(spec, 'utf8'));
-d.foto = 'file://' + path.resolve(path.dirname(spec), d.foto);
+if (d.foto) d.foto = 'file://' + path.resolve(path.dirname(spec), d.foto);
 const nome = path.basename(spec, '.json');
 const OUT = path.join(__dirname, '..', 'out', 'instagram');
 fs.mkdirSync(OUT, { recursive: true });

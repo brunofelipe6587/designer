@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Story de contato Fabrício Veículos</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  :root { --ciano: #19d3f5; --navy: #04185f; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: transparent; }
+  body { color: #fff; font-family: 'Montserrat', sans-serif; overflow: hidden; }
+  /* 1080x1920. Conteúdo entre y=270 e y=1530: fora disso a interface do story cobre */
+  .story { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 38%, #1444d0 0%, #0b33b0 30%, #082894 55%, #04185f 88%); }
+  .faixa { position: absolute; left: -200px; width: 1480px; height: 26px; background: var(--ciano); opacity: .9; transform: rotate(-14deg); box-shadow: 0 0 18px rgba(25,211,245,.6); }
+  .faixa.fina { height: 9px; opacity: .55; }
+  .luz { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(220,250,255,1) 0, rgba(80,210,255,.7) 12%, rgba(40,120,255,0) 60%); }
+  .topo { position: absolute; left: 0; right: 0; top: 285px; display: flex; flex-direction: column; align-items: center; }
+  .logo { width: 640px; filter: drop-shadow(0 8px 14px rgba(0,10,60,.55)); }
+  .slogan { font-family: 'Kaushan Script', cursive; font-size: 46px; margin-top: 16px; white-space: nowrap; text-shadow: 0 3px 8px rgba(0,10,60,.7); }
+  .linha { width: 520px; height: 4px; margin-top: 14px; border-radius: 4px; background: linear-gradient(90deg, rgba(25,211,245,0), var(--ciano) 25%, var(--ciano) 75%, rgba(25,211,245,0)); box-shadow: 0 0 10px rgba(25,211,245,.6); }
+  .titulo { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-family: 'Barlow Condensed'; font-weight: 900; font-style: italic;
+    font-size: 116px; line-height: 1; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 6px 14px rgba(0,10,60,.6); }
+  .titulo b { color: var(--ciano); }
+  .cards { position: absolute; left: 90px; right: 90px; top: 800px; display: flex; flex-direction: column; gap: 26px; }
+  .card { display: flex; align-items: center; gap: 30px; height: 168px; padding: 0 36px; border-radius: 34px;
+    border: 4px solid var(--ciano); background: rgba(4,24,95,.55); box-shadow: 0 0 18px rgba(25,211,245,.35), inset 0 0 14px rgba(25,211,245,.18); }
+  .card .ic { flex: none; width: 104px; height: 104px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(25,211,245,.14); }
+  .card .rot { font-weight: 700; font-style: italic; font-size: 30px; color: var(--ciano); line-height: 1.1; }
+  .card .val { font-weight: 900; font-size: 46px; line-height: 1.12; white-space: nowrap; }
+  .card.zap { height: 200px; border: none; background: linear-gradient(180deg, #38e3ff, #12b8ea 55%, #0a86d4); color: #04185f; box-shadow: 0 12px 28px rgba(0,10,60,.5); }
+  .card.zap .ic { width: 128px; height: 128px; background: #04185f; }
+  .card.zap .rot { color: #04185f; font-size: 32px; }
+  .card.zap .val { font-family: 'Barlow Condensed'; font-style: italic; font-size: 92px; line-height: .95; letter-spacing: -1px; }
+  .servicos { position: absolute; left: 0; right: 0; top: 1440px; display: flex; justify-content: center; align-items: center; gap: 22px; }
+  .servicos span { font-weight: 800; font-size: 34px; letter-spacing: 2px; white-space: nowrap; }
+  .servicos i { width: 12px; height: 12px; border-radius: 50%; background: var(--ciano); box-shadow: 0 0 8px rgba(25,211,245,.8); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const C = '#19d3f5', N = '#04185f';
+const ICON = {
+  whats: (h, cor = C, miolo = C) => `<svg width="${h}" height="${h}" viewBox="0 0 100 100"><path d="M50 8C27 8 8.5 26.4 8.5 49.2c0 7.9 2.2 15.2 6.1 21.5L8 92l22.1-6.4c6 3.3 12.9 5.1 19.9 5.1 23 0 41.5-18.5 41.5-41.4S73 8 50 8z" fill="none" stroke="${cor}" stroke-width="7" stroke-linejoin="round"/><path d="M36 30c-1.5 0-3.6.6-5.3 2.5-1.8 2-5 5-5 12.2s5.2 14.1 5.9 15.1c.7 1 10.1 16.2 25 22 12.4 4.8 14.9 3.9 17.6 3.6 2.7-.2 8.7-3.5 9.9-7 1.2-3.4 1.2-6.4.9-7-.4-.6-1.3-1-2.7-1.7-1.5-.7-8.7-4.3-10-4.8-1.4-.5-2.3-.7-3.3.7-1 1.5-3.8 4.8-4.6 5.8-.9 1-1.7 1.1-3.2.4-1.5-.7-6.2-2.3-11.8-7.3-4.4-3.9-7.3-8.7-8.2-10.2-.9-1.5-.1-2.3.6-3 .7-.7 1.5-1.7 2.2-2.6.7-.9 1-1.5 1.5-2.5.5-1 .2-1.9-.1-2.6-.4-.7-3.2-7.9-4.5-10.8-1.1-2.6-2.3-2.7-3.3-2.7z" fill="${miolo}" transform="translate(50 50) scale(.62) translate(-56 -56)"/></svg>`,
+  insta: (h) => `<svg width="${h}" height="${h}" viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="24" fill="none" stroke="${C}" stroke-width="9"/><circle cx="50" cy="50" r="19" fill="none" stroke="${C}" stroke-width="9"/><circle cx="74" cy="26" r="6" fill="${C}"/></svg>`,
+  pin: (h) => `<svg width="${h * .72}" height="${h}" viewBox="0 0 72 100"><path d="M36 2C17.2 2 3 16.4 3 34.6 3 58 36 98 36 98s33-40 33-63.4C69 16.4 54.8 2 36 2z" fill="${C}"/><circle cx="36" cy="34" r="12.5" fill="${N}"/></svg>`,
+  relogio: (h) => `<svg width="${h}" height="${h}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="${C}" stroke-width="9"/><path d="M50 28v24l15 10" fill="none" stroke="${C}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const luz = (x, y, r) => `<div class="luz" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px"></div>`;
+const card = (ic, rot, val) => `<div class="card"><div class="ic">${ic}</div><div><div class="rot">${esc(rot)}</div><div class="val fit">${esc(val)}</div></div></div>`;
+
+// d: { whats, insta, local, endereco?, horario?, servicos[] }
+window.render = async (d) => {
+  const extras = [
+    d.endereco ? card(ICON.pin(62), 'Endereço', d.endereco) : card(ICON.pin(62), 'Onde estamos', d.local),
+    d.horario ? card(ICON.relogio(60), 'Horário', d.horario) : '',
+  ].join('');
+  document.getElementById('root').innerHTML = `<div class="story">
+    <div class="faixa" style="top:150px"></div><div class="faixa fina" style="top:200px"></div>
+    <div class="faixa" style="top:1720px"></div><div class="faixa fina" style="top:1680px"></div>
+    ${luz(900, 250, 130)}${luz(150, 1640, 110)}
+    <div class="topo"><img class="logo" src="../assets/logo_fabricio_azul.svg"><div class="slogan">Realizando seu sonho sobre rodas!</div><div class="linha"></div></div>
+    <div class="titulo">Fale com a <b>gente</b></div>
+    <div class="cards">
+      <div class="card zap"><div class="ic">${ICON.whats(88)}</div><div><div class="rot">Chame no WhatsApp</div><div class="val">${esc(d.whats)}</div></div></div>
+      ${card(ICON.insta(60), 'Instagram', d.insta)}
+      ${extras}
+    </div>
+    <div class="servicos">${(d.servicos ?? []).map((s) => `<span>${esc(s)}</span>`).join('<i></i>')}</div>
+  </div>`;
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))));
+  document.querySelectorAll('.card .fit').forEach((el) => { const max = 900 - 2 * 36 - 104 - 30 - 8; if (el.scrollWidth > max) el.style.fontSize = (46 * max / el.scrollWidth) + 'px'; });
+  // os cards ficam centralizados entre o título e os serviços
+  const cs = document.querySelector('.cards'), h = cs.offsetHeight;
+  cs.style.top = Math.round(780 + (1410 - 780 - h) / 2) + 'px';
+  return { W: 1080, H: 1920 };
+};
+</script>
+</body>
+</html>

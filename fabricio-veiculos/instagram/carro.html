@@ -43,6 +43,21 @@
     background: rgba(11,51,176,.82); box-shadow: 0 14px 34px rgba(0,10,60,.5), inset 0 0 0 6px var(--ciano); }
   .carimbo span { display: block; font-family: 'Barlow Condensed'; font-weight: 900; font-size: 210px; line-height: 1; letter-spacing: 10px; }
   .vendido .foto { filter: saturate(.95); }
+  .frase { font-weight: 900; font-size: 66px; line-height: 1.05; letter-spacing: .5px; text-transform: uppercase; white-space: nowrap; text-shadow: 0 4px 10px rgba(0,10,60,.6); }
+
+  /* disponível no padrão do post antigo: foto quadrada e faixa de informações na base */
+  .quad { width: 1440px; height: 1440px; }
+  .barra { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; }
+  .barra svg.fundo-barra { position: absolute; inset: 0; }
+  .barra .logo-bloco { position: absolute; left: 34px; top: 92px; width: 310px; filter: drop-shadow(0 4px 8px rgba(0,10,60,.5)); }
+  .campo { position: absolute; }
+  .campo .rot { font-weight: 700; font-style: italic; font-size: 30px; color: var(--ciano); line-height: 1.1; }
+  .campo .val { font-weight: 900; font-size: 46px; line-height: 1.05; text-transform: uppercase; white-space: nowrap; }
+  .campo .val.grande { font-family: 'Barlow Condensed'; font-style: italic; font-size: 92px; line-height: .95; letter-spacing: -1px; }
+  .disp { position: absolute; right: 40px; top: 150px; width: 260px; height: 104px; border-radius: 22px; background: #fff; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 18px;
+    box-shadow: 0 8px 20px rgba(0,10,60,.45); }
+  .disp span { font-weight: 800; font-size: 36px; color: #061d6b; }
+  .disp .ok { position: absolute; left: 50%; top: -48px; transform: translateX(-50%); }
 </style>
 </head>
 <body>
@@ -68,7 +83,7 @@ function fit(el, maxW, min = .5) {
 
 const K = {
   // d: { foto, foco, marca, modelo, versao, chips: [..], valor, centavos, entrada }
-  disponivel: (d) => `<div class="post">
+  disponivel_painel: (d) => `<div class="post">
     <img class="foto" src="${esc(d.foto)}" style="height:1220px;object-position:${esc(d.foco ?? '50% 50%')}">
     <div class="topo"></div>
     <img class="logo" src="../assets/logo_fabricio_azul.svg">
@@ -87,16 +102,40 @@ const K = {
     </div>
     ${rodape}
   </div>`,
+  // d: { foto, foco, modelo, valor, centavos, ano }  (quadrado 1440x1440, como o post antigo)
+  disponivel: (d) => `<div class="post quad">
+    <img class="foto" src="${esc(d.foto)}" style="height:1190px;object-position:${esc(d.foco ?? '50% 50%')}">
+    <div class="barra">
+      <svg class="fundo-barra" viewBox="0 0 1440 300" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="bn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#082894"/><stop offset="1" stop-color="#04185f"/></linearGradient>
+          <linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1446d6"/><stop offset="1" stop-color="#0a2b9e"/></linearGradient>
+        </defs>
+        <path d="M0 52L1440 40V300H0z" fill="url(#bn)"/>
+        <path d="M0 52L1440 40" stroke="${C}" stroke-width="8"/>
+        <path d="M1150 300L1290 40H1340L1200 300z" fill="${C}" opacity=".9"/>
+        <path d="M1225 300L1365 40H1385L1245 300z" fill="${C}" opacity=".55"/>
+        <path d="M0 18H420L350 300H0z" fill="url(#bl)"/>
+        <path d="M420 18L350 300" stroke="${C}" stroke-width="10"/>
+        <path d="M0 18H420" stroke="${C}" stroke-width="6"/>
+      </svg>
+      <img class="logo-bloco" src="../assets/logo_fabricio_azul.svg">
+      <div class="campo" style="left:420px;top:76px"><div class="rot">Modelo:</div><div class="val fit-modelo">${esc(d.modelo)}</div></div>
+      <div class="campo" style="left:400px;top:170px"><div class="rot">Valor:</div><div class="val grande">R$ ${esc(d.valor)},${esc(d.centavos ?? '00')}</div></div>
+      <div class="campo" style="left:880px;top:170px"><div class="rot">Ano:</div><div class="val grande">${esc(d.ano)}</div></div>
+      <div class="disp"><svg class="ok" width="86" height="86" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="${C}" stroke="#fff" stroke-width="6"/><path d="M28 52l15 15 30-32" fill="none" stroke="#061d6b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Disponível</span></div>
+    </div>
+  </div>`,
   // d: { foto, foco, modelo, frase }
   vendido: (d) => `<div class="post vendido">
-    <img class="foto" src="${esc(d.foto)}" style="height:1360px;object-position:${esc(d.foco ?? '50% 50%')}">
+    <img class="foto" src="${esc(d.foto)}" style="height:1500px;object-position:${esc(d.foco ?? '50% 50%')}">
     <div class="topo"></div>
     <img class="logo" src="../assets/logo_fabricio_azul.svg">
     <div class="carimbo"><span>VENDIDO</span></div>
-    <div class="painel" style="height:490px">${corte}<div class="fundo"></div>
-      <div class="conteudo" style="text-align:center;padding-top:22px">
-        <div class="script">${esc(d.frase ?? 'Mais um sonho realizado!')}</div>
-        <div class="pill"><span>${esc(up(d.modelo))}</span></div>
+    <div class="painel" style="height:330px">${corte}<div class="fundo"></div>
+      <div class="conteudo" style="text-align:center;padding-top:20px">
+        <div class="frase">${esc(d.frase ?? 'Mais um sonho realizado!')}</div>
+        <div class="pill" style="margin-top:14px;padding:8px 32px"><span style="font-size:34px">${esc(up(d.modelo))}</span></div>
       </div>
     </div>
     ${rodape}
@@ -108,7 +147,8 @@ window.render = async (d) => {
   await document.fonts.ready;
   await Promise.all([...document.images].map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))));
   document.querySelectorAll('.fit').forEach((el) => fit(el, 1300));
-  return { W: 1440, H: 1800 };
+  document.querySelectorAll('.fit-modelo').forEach((el) => fit(el, 700, .6));
+  return d.layout === 'disponivel' ? { W: 1440, H: 1440 } : { W: 1440, H: 1800 };
 };
 </script>
 </body>

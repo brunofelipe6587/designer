@@ -1,6 +1,6 @@
 {
   "template": "carro.html",
-  "layout": "disponivel",
+  "layout": "disponivel_painel",
   "foto": "../fotos/onix_frente_video.jpg",
   "foco": "50% 44%",
   "marca": "Chevrolet",

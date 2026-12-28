@@ -1,0 +1,8 @@
+{
+  "template": "manchete.html",
+  "foto": "../fotos/entrega_onix_plus.jpg",
+  "foco": "50% 60%",
+  "linhas": ["Veja quem já realizou o sonho do carro", "próprio aqui na Fabrício Veículos."],
+  "y": 300,
+  "seta": true
+}

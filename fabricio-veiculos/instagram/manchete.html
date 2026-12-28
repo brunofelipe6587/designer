@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Post manchete Fabrício Veículos</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: transparent; }
+  body { color: #fff; font-family: 'Barlow Condensed', sans-serif; overflow: hidden; }
+  .post { position: relative; overflow: hidden; background: #04185f; }
+  .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* mesmo layout do post antigo: manchete em tarjas, uma por linha, e seta de "arraste" */
+  .manchete { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .linha { display: inline-flex; align-items: center; gap: 26px; }
+  .tarja { background: linear-gradient(180deg, #0d38c4, #0a2b9e); padding: 2px 22px 0; box-shadow: 0 6px 18px rgba(0,10,60,.45); border-bottom: 5px solid #19d3f5; }
+  .tarja span { display: block; font-weight: 800; font-size: 72px; line-height: 1.12; letter-spacing: .5px; text-transform: uppercase; white-space: nowrap; }
+  .seta { flex: none; filter: drop-shadow(0 6px 12px rgba(0,10,60,.45)); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const seta = (h) => `<svg class="seta" width="${h}" height="${h}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff"/><circle cx="50" cy="50" r="40" fill="none" stroke="#19d3f5" stroke-width="7"/><circle cx="50" cy="50" r="31" fill="#0b33b0"/><path d="M36 50h26M52 38l13 12-13 12" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+// d: { foto, foco, w, h, linhas: [..], y, seta: true|false }
+window.render = async (d) => {
+  const W = d.w ?? 1440, H = d.h ?? 1800;
+  const ls = d.linhas;
+  document.getElementById('root').innerHTML = `<div class="post" style="width:${W}px;height:${H}px">
+    <img class="foto" src="${esc(d.foto)}" style="object-position:${esc(d.foco ?? '50% 50%')}">
+    <div class="manchete" style="top:${d.y}px">
+      ${ls.map((l, i) => `<div class="linha"><div class="tarja"><span>${esc(l)}</span></div>${d.seta && i === ls.length - 1 ? seta(130) : ''}</div>`).join('')}
+    </div>
+  </div>`;
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))));
+  return { W, H };
+};
+</script>
+</body>
+</html>

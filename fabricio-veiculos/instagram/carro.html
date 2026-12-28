@@ -45,16 +45,17 @@
   .vendido .foto { filter: saturate(.95); }
   .frase { font-weight: 900; font-size: 66px; line-height: 1.05; letter-spacing: .5px; text-transform: uppercase; white-space: nowrap; text-shadow: 0 4px 10px rgba(0,10,60,.6); }
 
-  /* disponível no padrão do post antigo: foto quadrada e faixa de informações na base */
-  .quad { width: 1440px; height: 1440px; }
+  /* disponível no padrão do post antigo (foto + faixa na base), em 4:5 para o feed;
+     logo e selo afastados ~45px das bordas para não serem cortados na grade 3:4 do perfil */
+  .quad { width: 1440px; height: 1800px; }
   .barra { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; }
   .barra svg.fundo-barra { position: absolute; inset: 0; }
-  .barra .logo-bloco { position: absolute; left: 34px; top: 92px; width: 310px; filter: drop-shadow(0 4px 8px rgba(0,10,60,.5)); }
+  .barra .logo-bloco { position: absolute; left: 70px; top: 96px; width: 284px; filter: drop-shadow(0 4px 8px rgba(0,10,60,.5)); }
   .campo { position: absolute; }
   .campo .rot { font-weight: 700; font-style: italic; font-size: 30px; color: var(--ciano); line-height: 1.1; }
   .campo .val { font-weight: 900; font-size: 46px; line-height: 1.05; text-transform: uppercase; white-space: nowrap; }
   .campo .val.grande { font-family: 'Barlow Condensed'; font-style: italic; font-size: 92px; line-height: .95; letter-spacing: -1px; }
-  .disp { position: absolute; right: 40px; top: 150px; width: 260px; height: 104px; border-radius: 22px; background: #fff; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 18px;
+  .disp { position: absolute; right: 82px; top: 150px; width: 260px; height: 104px; border-radius: 22px; background: #fff; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 18px;
     box-shadow: 0 8px 20px rgba(0,10,60,.45); }
   .disp span { font-weight: 800; font-size: 36px; color: #061d6b; }
   .disp .ok { position: absolute; left: 50%; top: -48px; transform: translateX(-50%); }
@@ -102,9 +103,9 @@ const K = {
     </div>
     ${rodape}
   </div>`,
-  // d: { foto, foco, modelo, valor, centavos, ano }  (quadrado 1440x1440, como o post antigo)
+  // d: { foto, foco, modelo, valor, centavos, ano }  (4:5 1440x1800, no padrão do post antigo)
   disponivel: (d) => `<div class="post quad">
-    <img class="foto" src="${esc(d.foto)}" style="height:1190px;object-position:${esc(d.foco ?? '50% 50%')}">
+    <img class="foto" src="${esc(d.foto)}" style="height:1550px;object-position:${esc(d.foco ?? '50% 50%')}">
     <div class="barra">
       <svg class="fundo-barra" viewBox="0 0 1440 300" preserveAspectRatio="none">
         <defs>
@@ -148,7 +149,7 @@ window.render = async (d) => {
   await Promise.all([...document.images].map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))));
   document.querySelectorAll('.fit').forEach((el) => fit(el, 1300));
   document.querySelectorAll('.fit-modelo').forEach((el) => fit(el, 700, .6));
-  return d.layout === 'disponivel' ? { W: 1440, H: 1440 } : { W: 1440, H: 1800 };
+  return { W: 1440, H: 1800 };
 };
 </script>
 </body>

@@ -1,8 +1,6 @@
 {
   "template": "carro.html",
   "layout": "disponivel",
-  "w": 1440,
-  "h": 1440,
   "foto": "../fotos/parati_frente_video.jpg",
   "foco": "50% 46%",
   "modelo": "Parati Comfortline 1.8",

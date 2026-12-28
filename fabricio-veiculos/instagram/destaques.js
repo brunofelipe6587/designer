@@ -6,7 +6,7 @@ const fs = require('fs');
 
 const OUT = path.join(__dirname, '..', 'out', 'instagram', 'destaques');
 fs.mkdirSync(OUT, { recursive: true });
-const NOMES = { estoque: '1_Estoque', vendidos: '2_Vendidos', clientes: '3_Clientes', financie_troca: '4_Financie_e_Troca', local: '5_Onde_estamos', contato: '6_Contato', sobre: '7_Sobre_nos' };
+const NOMES = { estoque: '1_Estoque', clientes_vendidos: '2_Clientes_e_Vendidos', financie_troca: '3_Financie_e_Troca', local: '4_Onde_estamos', contato: '5_Contato', sobre: '6_Sobre_nos' };
 
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium', args: ['--allow-file-access-from-files'] });

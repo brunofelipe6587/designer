@@ -15,7 +15,7 @@ Link: WhatsApp direto (wa.me/5588999664337) ou o Linktree.
 
 ## Nomes dos destaques (na ordem das capas)
 
-Estoque · Vendidos · Clientes · Financie/Troca · Onde estamos · Contato · Sobre nós
+Estoque · Clientes · Financie/Troca · Onde estamos · Contato · Sobre nós
 
 ## 1. Carro disponível
 

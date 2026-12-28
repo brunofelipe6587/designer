@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Post Fabrício Veículos</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  :root { --ciano: #19d3f5; --navy: #04185f; --royal: #0b33b0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: transparent; }
+  body { color: #fff; font-family: 'Montserrat', sans-serif; overflow: hidden; }
+  .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--navy); }
+  .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .topo { position: absolute; left: 0; right: 0; top: 0; height: 330px;
+    background: linear-gradient(180deg, rgba(4,24,95,.96) 0%, rgba(8,40,148,.82) 42%, rgba(8,40,148,0) 100%); }
+  .logo { position: absolute; left: 50%; top: 34px; width: 500px; transform: translateX(-50%); filter: drop-shadow(0 6px 12px rgba(0,10,60,.55)); }
+  .base { position: absolute; left: 0; right: 0; bottom: 0; height: 470px;
+    background: linear-gradient(180deg, rgba(4,24,95,0) 0%, rgba(6,30,120,.88) 30%, #061e78 48%, #04185f 100%); }
+  .borda { position: absolute; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, rgba(25,211,245,0), var(--ciano) 20%, var(--ciano) 80%, rgba(25,211,245,0)); box-shadow: 0 0 14px rgba(25,211,245,.7); }
+  .selo { position: absolute; display: flex; align-items: center; gap: 14px; padding: 12px 28px 12px 18px; border-radius: 60px;
+    background: linear-gradient(180deg, #2fe0ff, #0fb0e6); color: #061d6b; box-shadow: 0 8px 20px rgba(0,10,60,.45); }
+  .selo span { font-weight: 900; font-size: 30px; letter-spacing: .5px; white-space: nowrap; }
+  .textos { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .script { font-family: 'Kaushan Script', cursive; font-size: 84px; line-height: 1.05; text-shadow: 0 4px 10px rgba(0,10,60,.7); white-space: nowrap; }
+  .pill { margin-top: 18px; border: 4px solid var(--ciano); border-radius: 60px; padding: 12px 34px;
+    box-shadow: 0 0 16px rgba(25,211,245,.5), inset 0 0 10px rgba(25,211,245,.25); background: rgba(4,24,95,.4); }
+  .pill span { font-weight: 900; font-size: 34px; letter-spacing: .5px; white-space: nowrap; }
+  .obrigado { margin-top: 16px; font-weight: 600; font-size: 27px; opacity: .95; }
+  .rodape { position: absolute; left: 0; right: 0; bottom: 30px; display: flex; justify-content: center; align-items: center; gap: 34px; }
+  .ct { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 24px; white-space: nowrap; }
+  .barras { position: absolute; display: flex; flex-direction: column; gap: 8px; }
+  .barras i { display: block; width: 54px; height: 9px; background: var(--ciano); box-shadow: 0 0 8px rgba(25,211,245,.5); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const C = '#19d3f5';
+const ICON = {
+  whats: (h) => `<svg width="${h}" height="${h}" viewBox="0 0 100 100"><path d="M50 8C27 8 8.5 26.4 8.5 49.2c0 7.9 2.2 15.2 6.1 21.5L8 92l22.1-6.4c6 3.3 12.9 5.1 19.9 5.1 23 0 41.5-18.5 41.5-41.4S73 8 50 8z" fill="none" stroke="${C}" stroke-width="7" stroke-linejoin="round"/><path d="M36 30c-1.5 0-3.6.6-5.3 2.5-1.8 2-5 5-5 12.2s5.2 14.1 5.9 15.1c.7 1 10.1 16.2 25 22 12.4 4.8 14.9 3.9 17.6 3.6 2.7-.2 8.7-3.5 9.9-7 1.2-3.4 1.2-6.4.9-7-.4-.6-1.3-1-2.7-1.7-1.5-.7-8.7-4.3-10-4.8-1.4-.5-2.3-.7-3.3.7-1 1.5-3.8 4.8-4.6 5.8-.9 1-1.7 1.1-3.2.4-1.5-.7-6.2-2.3-11.8-7.3-4.4-3.9-7.3-8.7-8.2-10.2-.9-1.5-.1-2.3.6-3 .7-.7 1.5-1.7 2.2-2.6.7-.9 1-1.5 1.5-2.5.5-1 .2-1.9-.1-2.6-.4-.7-3.2-7.9-4.5-10.8-1.1-2.6-2.3-2.7-3.3-2.7z" fill="${C}" transform="translate(50 50) scale(.62) translate(-56 -56)"/></svg>`,
+  insta: (h) => `<svg width="${h}" height="${h}" viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="24" fill="none" stroke="${C}" stroke-width="9"/><circle cx="50" cy="50" r="19" fill="none" stroke="${C}" stroke-width="9"/><circle cx="74" cy="26" r="6" fill="${C}"/></svg>`,
+  pin: (h) => `<svg width="${h * .72}" height="${h}" viewBox="0 0 72 100"><path d="M36 2C17.2 2 3 16.4 3 34.6 3 58 36 98 36 98s33-40 33-63.4C69 16.4 54.8 2 36 2z" fill="${C}"/><circle cx="36" cy="34" r="12.5" fill="#071f86"/></svg>`,
+  check: (h) => `<svg width="${h}" height="${h}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#061d6b"/><path d="M28 52l15 15 30-32" fill="none" stroke="#2fe0ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// d: { foto, foco ("50% 60%"), selo, script, destaque, obrigado }
+window.render = async (d) => {
+  document.getElementById('root').innerHTML = `<div class="post">
+    <img class="foto" src="${esc(d.foto)}" style="object-position:${esc(d.foco ?? '50% 50%')}">
+    <div class="topo"></div>
+    <img class="logo" src="../assets/logo_fabricio_azul.svg">
+    ${d.selo ? `<div class="selo" style="left:40px;top:${d.seloY ?? 300}px">${ICON.check(44)}<span>${esc(d.selo)}</span></div>` : ''}
+    <div class="base"></div>
+    <div class="barras" style="left:40px;top:1086px"><i></i><i></i><i></i></div>
+    <div class="barras" style="right:40px;top:1086px"><i></i><i></i><i></i></div>
+    <div class="textos" style="top:${d.textoY ?? 1000}px">
+      <div class="script">${esc(d.script)}</div>
+      <div class="pill"><span>${esc(d.destaque)}</span></div>
+      ${d.obrigado ? `<div class="obrigado">${esc(d.obrigado)}</div>` : ''}
+    </div>
+    <div class="rodape">
+      <div class="ct">${ICON.whats(30)}88 99966-4337</div>
+      <div class="ct">${ICON.insta(28)}@fabricioveiculoscariri</div>
+      <div class="ct">${ICON.pin(30)}Juazeiro do Norte - CE</div>
+    </div>
+  </div>`;
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))));
+  return true;
+};
+</script>
+</body>
+</html>

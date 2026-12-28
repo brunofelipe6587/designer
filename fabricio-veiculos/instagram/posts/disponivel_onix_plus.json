@@ -1,0 +1,13 @@
+{
+  "template": "carro.html",
+  "layout": "disponivel",
+  "foto": "../fotos/onix_frente_video.jpg",
+  "foco": "50% 44%",
+  "marca": "Chevrolet",
+  "modelo": "Onix Plus LTZ",
+  "versao": "Sedan",
+  "chips": ["2022"],
+  "valor": "68.990",
+  "centavos": "00",
+  "entrada": "20 mil"
+}

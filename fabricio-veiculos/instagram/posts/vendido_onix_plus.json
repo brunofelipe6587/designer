@@ -1,0 +1,8 @@
+{
+  "template": "carro.html",
+  "layout": "vendido",
+  "foto": "../fotos/entrega_onix_plus_v2.jpg",
+  "foco": "50% 18%",
+  "modelo": "Onix Plus LTZ 2022",
+  "frase": "Mais um sonho realizado!"
+}

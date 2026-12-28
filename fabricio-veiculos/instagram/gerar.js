@@ -16,7 +16,7 @@ fs.mkdirSync(OUT, { recursive: true });
 
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium', args: ['--allow-file-access-from-files'] });
-  const W = d.w ?? (d.template === 'manchete.html' ? 1440 : 1080), H = d.h ?? Math.round(W * 1.25);
+  const W = d.w ?? (d.template && d.template !== 'post.html' ? 1440 : 1080), H = d.h ?? Math.round(W * 1.25);
   const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
   await p.goto('file://' + path.join(__dirname, d.template ?? 'post.html'));
   await p.evaluate((x) => window.render(x), { ...d, w: W, h: H });

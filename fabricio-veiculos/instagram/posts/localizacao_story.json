@@ -3,6 +3,9 @@
   "layout": "local",
   "w": 1080,
   "h": 1920,
+  "endereco": "Rua José Marrocos, 468",
+  "bairro": "Salesianos",
   "cidade": "Juazeiro do Norte - CE",
+  "cep": "63050-245",
   "regiao": "Cariri"
 }

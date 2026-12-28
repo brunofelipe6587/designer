@@ -36,12 +36,14 @@
   .servicos span { font-weight: 800; font-size: 34px; letter-spacing: 2px; white-space: nowrap; }
   .servicos i { width: 12px; height: 12px; border-radius: 50%; background: var(--ciano); box-shadow: 0 0 8px rgba(25,211,245,.8); }
   /* story de localização */
-  .mapa { position: absolute; left: 90px; right: 90px; top: 800px; height: 470px; border-radius: 40px; overflow: hidden;
+  .mapa { position: absolute; left: 90px; right: 90px; top: 795px; height: 330px; border-radius: 40px; overflow: hidden;
     border: 4px solid var(--ciano); box-shadow: 0 0 22px rgba(25,211,245,.4); background: #061f7a; }
   .mapa svg { position: absolute; inset: 0; }
-  .pin-grande { position: absolute; left: 353px; top: 70px; width: 190px; height: 264px; line-height: 0; filter: drop-shadow(0 14px 18px rgba(0,10,60,.6)); }
+  .pin-grande { position: absolute; left: 366px; top: 22px; width: 160px; height: 222px; line-height: 0; filter: drop-shadow(0 14px 18px rgba(0,10,60,.6)); }
   .onda { position: absolute; left: 50%; border-radius: 50%; border: 5px solid var(--ciano); transform: translate(-50%, -50%) scaleY(.38); }
   .cta { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
+  .card.end { height: auto; padding: 28px 36px; align-items: center; }
+  .card.end .sub { font-weight: 700; font-size: 34px; line-height: 1.3; white-space: nowrap; opacity: .95; }
   .cta div { font-family: 'Kaushan Script', cursive; font-size: 64px; white-space: nowrap; text-shadow: 0 4px 10px rgba(0,10,60,.7); }
 </style>
 </head>
@@ -60,7 +62,7 @@ const luz = (x, y, r) => `<div class="luz" style="left:${x - r}px;top:${y - r}px
 const card = (ic, rot, val) => `<div class="card"><div class="ic">${ic}</div><div><div class="rot">${esc(rot)}</div><div class="val fit">${esc(val)}</div></div></div>`;
 
 // contato  d: { whats, insta, horario?, servicos[] }
-// local    d: { layout: 'local', cidade, regiao?, endereco?, referencia? }
+// local    d: { layout: 'local', cidade, regiao?, endereco?, bairro?, cep?, referencia? }
 window.render = async (d) => {
   if (d.layout === 'local') return renderLocal(d);
   const extras = d.horario ? card(ICON.relogio(60), 'Horário', d.horario) : '';
@@ -91,11 +93,13 @@ function renderLocal(d) {
     'M-20 120L860 60', 'M-20 300L860 380', 'M120 -20L220 500', 'M560 -20L470 500', 'M700 -20L840 500', 'M-20 420L300 230L860 250',
   ].map((p, i) => `<path d="${p}" stroke="${i === 5 ? '#19d3f5' : '#2a5fe0'}" stroke-width="${i === 5 ? 14 : 22}" stroke-linecap="round" fill="none" opacity="${i === 5 ? .85 : .55}"/>`).join('');
   const quadras = Array.from({ length: 14 }, (_, i) => `<rect x="${(i * 137) % 820 - 30}" y="${(i * 89) % 430 - 20}" width="${70 + (i * 23) % 60}" height="${50 + (i * 31) % 50}" rx="10" fill="#0b33b0" opacity=".55"/>`).join('');
-  const cards = [
-    card(ICON.pin(62), 'Cidade', d.cidade + (d.regiao ? ` • ${d.regiao}` : '')),
-    d.endereco ? card(ICON.pin(62), 'Endereço', d.endereco) : '',
-    d.referencia ? card(ICON.pin(62), 'Ponto de referência', d.referencia) : '',
-  ].join('');
+  // com endereço: um card só com rua, bairro/cidade e CEP; sem endereço: só a cidade
+  const cards = d.endereco
+    ? `<div class="card end"><div class="ic">${ICON.pin(62)}</div><div><div class="rot">Endereço</div><div class="val fit">${esc(d.endereco)}</div>
+        ${[d.bairro && `Bairro ${d.bairro}`, d.cidade].filter(Boolean).map((t) => `<div class="sub fit2">${esc(t)}</div>`).join('')}
+        ${d.cep ? `<div class="sub">CEP ${esc(d.cep)}</div>` : ''}</div></div>`
+      + (d.referencia ? card(ICON.pin(62), 'Ponto de referência', d.referencia) : '')
+    : card(ICON.pin(62), 'Cidade', d.cidade + (d.regiao ? ` • ${d.regiao}` : ''));
   document.getElementById('root').innerHTML = `<div class="story">
     <div class="faixa" style="top:150px"></div><div class="faixa fina" style="top:200px"></div>
     <div class="faixa" style="top:1720px"></div><div class="faixa fina" style="top:1680px"></div>
@@ -104,17 +108,21 @@ function renderLocal(d) {
     <div class="titulo">Onde <b>estamos</b></div>
     <div class="mapa">
       <svg viewBox="0 0 900 470" preserveAspectRatio="none">${quadras}${ruas}</svg>
-      <div class="onda" style="top:330px;width:330px;height:330px;opacity:.35"></div>
-      <div class="onda" style="top:330px;width:220px;height:220px;opacity:.7"></div>
-      <div class="pin-grande"><svg width="190" height="264" viewBox="0 0 72 100"><path d="M36 2C17.2 2 3 16.4 3 34.6 3 58 36 98 36 98s33-40 33-63.4C69 16.4 54.8 2 36 2z" fill="#19d3f5" stroke="#fff" stroke-width="3"/><circle cx="36" cy="34" r="14" fill="#04185f"/></svg></div>
+      <div class="onda" style="top:246px;width:300px;height:300px;opacity:.35"></div>
+      <div class="onda" style="top:246px;width:200px;height:200px;opacity:.7"></div>
+      <div class="pin-grande"><svg width="160" height="222" viewBox="0 0 72 100"><path d="M36 2C17.2 2 3 16.4 3 34.6 3 58 36 98 36 98s33-40 33-63.4C69 16.4 54.8 2 36 2z" fill="#19d3f5" stroke="#fff" stroke-width="3"/><circle cx="36" cy="34" r="14" fill="#04185f"/></svg></div>
     </div>
-    <div class="cards" style="top:1300px">${cards}</div>
-    <div class="cta" style="top:${d.endereco ? 1650 : 1470}px"><div>Venha nos visitar!</div></div>
+    <div class="cards" style="top:1150px">${cards}</div>
+    <div class="cta"><div>Venha nos visitar!</div></div>
   </div>`;
   return (async () => {
     await document.fonts.ready;
     await Promise.all([...document.images].map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))));
-    document.querySelectorAll('.card .fit').forEach((el) => { const max = 900 - 2 * 36 - 104 - 30 - 8; if (el.scrollWidth > max) el.style.fontSize = (46 * max / el.scrollWidth) + 'px'; });
+    const max = 900 - 2 * 36 - 104 - 30 - 8;
+    document.querySelectorAll('.card .fit, .card .fit2').forEach((el) => { const f = parseFloat(getComputedStyle(el).fontSize); if (el.scrollWidth > max) el.style.fontSize = (f * max / el.scrollWidth) + 'px'; });
+    // a frase fica logo abaixo dos cards
+    const cs = document.querySelector('.cards');
+    document.querySelector('.cta').style.top = (cs.offsetTop + cs.offsetHeight + 22) + 'px';
     return { W: 1080, H: 1920 };
   })();
 }

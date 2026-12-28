@@ -104,7 +104,7 @@ A Fabrício Veículos se renovou para atender você ainda melhor aqui em Juazeir
 
 🔄 Compra • Venda • Troca • Financia
 📲 WhatsApp 88 99966-4337
-📍 [endereço da loja]
+📍 Rua José Marrocos, 468, Salesianos, Juazeiro do Norte - CE (CEP 63050-245)
 ```
 
 ## Posts fixados (sugestão)

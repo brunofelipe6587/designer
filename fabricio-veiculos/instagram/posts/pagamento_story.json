@@ -1,0 +1,24 @@
+{
+  "template": "contato.html",
+  "layout": "pagamento",
+  "w": 1080,
+  "h": 1920,
+  "whats": "88 99966-4337",
+  "formas": [
+    [
+      "dinheiro",
+      "À vista",
+      "Negocie a melhor condição"
+    ],
+    [
+      "financiamento",
+      "Financiamento",
+      "Entrada facilitada, parcelas no bolso"
+    ],
+    [
+      "troca",
+      "Troca",
+      "Seu carro vale como parte do pagamento"
+    ]
+  ]
+}

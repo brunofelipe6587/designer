@@ -44,6 +44,10 @@
   .cta { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
   .card.end { height: auto; padding: 28px 36px; align-items: center; }
   .card.end .sub { font-weight: 700; font-size: 34px; line-height: 1.3; white-space: nowrap; opacity: .95; }
+  /* story de pagamento */
+  .card.forma { height: 150px; }
+  .card.forma .val { font-size: 44px; text-transform: uppercase; }
+  .card.forma .desc { font-weight: 700; font-size: 27px; line-height: 1.25; opacity: .92; white-space: nowrap; }
   .cta div { font-family: 'Kaushan Script', cursive; font-size: 64px; white-space: nowrap; text-shadow: 0 4px 10px rgba(0,10,60,.7); }
 </style>
 </head>
@@ -65,6 +69,7 @@ const card = (ic, rot, val) => `<div class="card"><div class="ic">${ic}</div><di
 // local    d: { layout: 'local', cidade, regiao?, endereco?, bairro?, cep?, referencia? }
 window.render = async (d) => {
   if (d.layout === 'local') return renderLocal(d);
+  if (d.layout === 'pagamento') return renderPagamento(d);
   const extras = d.horario ? card(ICON.relogio(60), 'Horário', d.horario) : '';
   document.getElementById('root').innerHTML = `<div class="story">
     <div class="faixa" style="top:150px"></div><div class="faixa fina" style="top:200px"></div>
@@ -123,6 +128,34 @@ function renderLocal(d) {
     // a frase fica logo abaixo dos cards
     const cs = document.querySelector('.cards');
     document.querySelector('.cta').style.top = (cs.offsetTop + cs.offsetHeight + 22) + 'px';
+    return { W: 1080, H: 1920 };
+  })();
+}
+// pagamento  d: { layout: 'pagamento', whats, formas: [[icone, nome, descrição], ...] }
+const IC_FORMA = {
+  dinheiro: `<svg width="66" height="66" viewBox="0 0 100 100"><rect x="8" y="26" width="84" height="48" rx="8" fill="none" stroke="#fff" stroke-width="7"/><circle cx="50" cy="50" r="12" fill="none" stroke="${C}" stroke-width="7"/><path d="M22 40v20M78 40v20" stroke="${C}" stroke-width="7" stroke-linecap="round"/></svg>`,
+  financiamento: `<svg width="66" height="66" viewBox="0 0 100 100"><rect x="10" y="24" width="80" height="54" rx="9" fill="none" stroke="#fff" stroke-width="7"/><path d="M10 40h80" stroke="${C}" stroke-width="7"/><path d="M22 62h20M22 69h12" stroke="#fff" stroke-width="6" stroke-linecap="round"/><text x="72" y="72" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" font-size="30" fill="${C}">$</text></svg>`,
+  troca: `<svg width="66" height="66" viewBox="0 0 100 100"><path d="M20 42a32 32 0 0 1 56-14" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M78 18v13H65" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 58a32 32 0 0 1-56 14" fill="none" stroke="${C}" stroke-width="8" stroke-linecap="round"/><path d="M22 82V69h13" fill="none" stroke="${C}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
+function renderPagamento(d) {
+  document.getElementById('root').innerHTML = `<div class="story">
+    <div class="faixa" style="top:150px"></div><div class="faixa fina" style="top:200px"></div>
+    <div class="faixa" style="top:1720px"></div><div class="faixa fina" style="top:1680px"></div>
+    ${luz(900, 250, 130)}${luz(150, 1640, 110)}
+    <div class="topo"><img class="logo" src="../assets/logo_fabricio_azul.svg"><div class="slogan">Realizando seu sonho sobre rodas!</div><div class="linha"></div></div>
+    <div class="titulo" style="font-size:100px">Formas de <b>pagamento</b></div>
+    <div class="cards">
+      ${d.formas.map(([ic, nome, desc]) => `<div class="card forma"><div class="ic">${IC_FORMA[ic]}</div><div><div class="val">${esc(nome)}</div><div class="desc fit2">${esc(desc)}</div></div></div>`).join('')}
+      <div class="card zap"><div class="ic">${ICON.whats(88)}</div><div><div class="rot">Simule agora no WhatsApp</div><div class="val">${esc(d.whats)}</div></div></div>
+    </div>
+  </div>`;
+  return (async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))));
+    const max = 900 - 2 * 36 - 104 - 30 - 8;
+    document.querySelectorAll('.card .fit2').forEach((el) => { const f = parseFloat(getComputedStyle(el).fontSize); if (el.scrollWidth > max) el.style.fontSize = (f * max / el.scrollWidth) + 'px'; });
+    const cs = document.querySelector('.cards'), h = cs.offsetHeight;
+    cs.style.top = Math.round(775 + (1525 - 775 - h) / 2) + 'px';
     return { W: 1080, H: 1920 };
   })();
 }

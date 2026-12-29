@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Apresentação para o cliente</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+  :root { --ciano: #19d3f5; --navy: #04185f; --royal: #0b33b0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: transparent; }
+  body { color: #fff; font-family: 'Montserrat', sans-serif; overflow: hidden; }
+  .slide { position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 30%, #1444d0 0%, #0b33b0 30%, #082894 58%, #04185f 92%); }
+  .faixa { position: absolute; left: -200px; width: 1480px; height: 18px; background: var(--ciano); opacity: .85; transform: rotate(-12deg); box-shadow: 0 0 16px rgba(25,211,245,.55); }
+  .cab { position: absolute; left: 70px; right: 70px; top: 64px; display: flex; align-items: center; justify-content: space-between; }
+  .cab img { width: 250px; filter: drop-shadow(0 4px 8px rgba(0,10,60,.5)); }
+  .cab .tag { font-weight: 800; font-size: 24px; letter-spacing: 3px; color: var(--ciano); text-transform: uppercase; }
+  .titulo { position: absolute; left: 70px; right: 70px; top: 170px; font-family: 'Barlow Condensed'; font-weight: 900; font-style: italic; font-size: 92px; line-height: .95; text-transform: uppercase; text-shadow: 0 6px 14px rgba(0,10,60,.5); }
+  .titulo b { color: var(--ciano); }
+  .sub { position: absolute; left: 70px; right: 70px; top: 270px; font-weight: 700; font-size: 28px; opacity: .9; }
+
+  /* celular com o perfil (ilustração genérica, sem a interface oficial) */
+  .tela { position: absolute; left: 190px; top: 340px; width: 700px; height: 1080px; border-radius: 56px; background: #fff; color: #111;
+    border: 14px solid #0a1440; box-shadow: 0 30px 60px rgba(0,8,50,.6); overflow: hidden; font-family: 'Inter', sans-serif; }
+  .perfil { padding: 40px 36px 0; }
+  .p-top { display: flex; align-items: center; gap: 26px; }
+  .avatar { width: 150px; height: 150px; border-radius: 50%; padding: 5px; background: linear-gradient(135deg, #19d3f5, #0b33b0); flex: none; }
+  .avatar img { width: 100%; height: 100%; border-radius: 50%; display: block; border: 4px solid #fff; }
+  .handle { font-weight: 800; font-size: 30px; }
+  .nome { font-weight: 700; font-size: 25px; margin-top: 18px; }
+  .bio { font-size: 24px; line-height: 1.42; margin-top: 6px; white-space: pre-line; font-family: 'Inter', 'Noto Color Emoji', sans-serif; }
+  .link { font-weight: 700; font-size: 23px; color: #0b4fd6; margin-top: 8px; }
+  .botoes { display: flex; gap: 12px; margin-top: 20px; }
+  .botoes div { flex: 1; height: 58px; border-radius: 14px; background: #eef1f6; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 22px; }
+  .botoes .zap { background: #0b33b0; color: #fff; }
+  .dests { display: flex; gap: 20px; margin-top: 28px; }
+  .dest { width: 104px; text-align: center; }
+  .dest .c { width: 104px; height: 104px; border-radius: 50%; border: 3px solid #d8dde6; padding: 4px; }
+  .dest .c div { width: 100%; height: 100%; border-radius: 50%; background-size: 136px auto; background-position: center; }
+  .dest span { display: block; font-size: 19px; margin-top: 8px; white-space: nowrap; }
+  .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 28px; }
+  .grade div { aspect-ratio: 3 / 4; background-size: cover; background-position: center; }
+  .seta { position: absolute; font-weight: 800; font-size: 24px; color: var(--ciano); display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+  .seta i { display: block; width: 90px; height: 4px; background: var(--ciano); border-radius: 4px; box-shadow: 0 0 8px rgba(25,211,245,.6); }
+
+  /* layouts */
+  .tres { position: absolute; left: 60px; right: 60px; top: 345px; display: flex; gap: 30px; justify-content: center; }
+  .item { width: 300px; }
+  .item img { width: 300px; border-radius: 18px; display: block; box-shadow: 0 16px 34px rgba(0,8,50,.55); border: 3px solid rgba(25,211,245,.6); }
+  .item .lb { margin-top: 22px; font-weight: 900; font-size: 30px; text-transform: uppercase; }
+  .item .ds { margin-top: 8px; font-weight: 700; font-size: 21px; line-height: 1.35; opacity: .88; }
+  .nota { position: absolute; left: 70px; right: 70px; bottom: 70px; display: flex; gap: 18px; align-items: center; padding: 26px 32px; border-radius: 24px;
+    border: 3px solid var(--ciano); background: rgba(4,24,95,.5); font-weight: 700; font-size: 24px; line-height: 1.35; }
+
+  .stories { position: absolute; left: 70px; right: 70px; top: 905px; display: flex; gap: 40px; }
+  .st { flex: 1; display: flex; gap: 22px; align-items: center; padding: 18px; border-radius: 26px; border: 3px solid rgba(25,211,245,.6); background: rgba(4,24,95,.45); }
+  .st img { width: 190px; border-radius: 14px; display: block; box-shadow: 0 10px 24px rgba(0,8,50,.5); }
+  .st .lb { font-weight: 900; font-size: 28px; text-transform: uppercase; }
+  .st .ds { margin-top: 8px; font-weight: 700; font-size: 20px; line-height: 1.35; opacity: .88; }
+  /* texto pronto */
+  .bloco { position: absolute; left: 70px; right: 70px; top: 340px; bottom: 90px; display: flex; gap: 34px; align-items: center; }
+  .bloco .mini { width: 330px; flex: none; }
+  .bloco .mini img { width: 330px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; display: block; box-shadow: 0 16px 34px rgba(0,8,50,.55); border: 3px solid rgba(25,211,245,.6); }
+  .bloco .mini .lb { margin-top: 16px; font-weight: 800; font-size: 21px; color: var(--ciano); text-align: center; text-transform: uppercase; letter-spacing: 1px; }
+  .legenda { flex: 1; background: #fff; color: #14181f; border-radius: 26px; padding: 34px 36px; box-shadow: 0 18px 40px rgba(0,8,50,.55);
+    font-family: 'Inter', 'Noto Color Emoji', sans-serif; font-size: 25px; line-height: 1.45; white-space: pre-line; }
+  .legenda .h { font-family: 'Montserrat'; font-weight: 800; font-size: 20px; letter-spacing: 2px; color: #0b33b0; text-transform: uppercase; margin-bottom: 14px; white-space: normal; }
+  .legenda .tags { color: #0b4fd6; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cab = (tag) => `<div class="faixa" style="top:-30px"></div><div class="faixa" style="top:1330px"></div>
+  <div class="cab"><img src="../../assets/logo_fabricio_azul.svg"><div class="tag">${esc(tag)}</div></div>`;
+const legenda = (txt) => esc(txt).replace(/(#[^\s#]+)/g, '<span class="tags">$1</span>');
+
+const S = {
+  bio: (d) => `<div class="slide">${cab('Instagram')}
+    <div class="titulo">Nova <b>bio</b> e destaques</div>
+    <div class="sub">Como o perfil fica com a identidade nova</div>
+    <div class="tela"><div class="perfil">
+      <div class="p-top"><div class="avatar"><img src="${d.avatar}"></div><div class="handle">fabricioveiculoscariri</div></div>
+      <div class="nome">Fabrício Veículos</div>
+      <div class="bio">${esc(d.bio)}</div>
+      <div class="link">wa.me/5588999664337</div>
+      <div class="botoes"><div>Seguir</div><div class="zap">WhatsApp</div></div>
+      <div class="dests">${d.destaques.map(([img, nome]) => `<div class="dest"><div class="c"><div style="background-image:url('${img}')"></div></div><span>${esc(nome)}</span></div>`).join('')}</div>
+    </div>
+    <div class="grade">${d.grade.map((g) => `<div style="background-image:url('${g}')"></div>`).join('')}</div></div>
+  </div>`,
+  layouts: (d) => `<div class="slide">${cab('Instagram')}
+    <div class="titulo">Novos <b>layouts</b></div>
+    <div class="sub">Modelos de post no tamanho ideal do feed (4:5)</div>
+    <div class="tres">${d.itens.map(([img, lb, ds]) => `<div class="item"><img src="${img}"><div class="lb">${esc(lb)}</div><div class="ds">${esc(ds)}</div></div>`).join('')}</div>
+    <div class="stories">${d.stories.map(([img, lb, ds]) => `<div class="st"><img src="${img}"><div><div class="lb">${esc(lb)}</div><div class="ds">${esc(ds)}</div></div></div>`).join('')}</div>
+  </div>`,
+  texto: (d) => `<div class="slide">${cab('Texto pronto')}
+    <div class="titulo">${d.titulo}</div>
+    <div class="sub">${esc(d.sub)}</div>
+    <div class="bloco">
+      ${d.img ? `<div class="mini"><img src="${d.img}"><div class="lb">${esc(d.lb)}</div></div>` : ''}
+      <div class="legenda"><div class="h">Legenda para copiar</div>${legenda(d.texto.trim())}</div>
+    </div>
+  </div>`,
+};
+
+window.render = async (d) => {
+  document.getElementById('root').innerHTML = S[d.tipo](d);
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))));
+  // legenda grande demais: reduz a fonte até caber
+  const l = document.querySelector('.legenda');
+  if (l) { let f = 25; while (l.scrollHeight > l.parentElement.clientHeight && f > 17) { f -= 1; l.style.fontSize = f + 'px'; } }
+  await new Promise((r) => setTimeout(r, 150));
+};
+</script>
+</body>
+</html>

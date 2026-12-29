@@ -7,7 +7,7 @@ Trocar o que está entre [colchetes].
 
 ```
 🚗 Seminovos em Juazeiro do Norte - CE
-🔄 Compra • Venda • Troca • Financia
+🔄 Venda • Troca • Financiamento
 ✨ Realizando seu sonho sobre rodas!
 📲 Fale no WhatsApp 👇
 ```
@@ -15,7 +15,7 @@ Link: WhatsApp direto (wa.me/5588999664337) ou o Linktree.
 
 ## Nomes dos destaques (na ordem das capas)
 
-Estoque · Clientes · Financie/Troca · Onde estamos · Contato · Sobre nós
+Estoque · Clientes · Pagamento · Endereço · Contato
 
 ## 1. Carro disponível
 
@@ -102,7 +102,7 @@ Nova cara, mesma vontade de realizar o seu sonho sobre rodas. 💙
 
 A Fabrício Veículos se renovou para atender você ainda melhor aqui em Juazeiro do Norte e em todo o Cariri.
 
-🔄 Compra • Venda • Troca • Financia
+🔄 Venda • Troca • Financiamento
 📲 WhatsApp 88 99966-4337
 📍 Rua José Marrocos, 468, Salesianos, Juazeiro do Norte - CE (CEP 63050-245)
 ```
